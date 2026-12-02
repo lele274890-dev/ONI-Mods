@@ -1,0 +1,3 @@
+title: "透明地堡门"
+description: "新增透光且能挡陨石的地堡门。透明门关闭时让阳光照到下方，并自动挖掘正上方堆积的浮土。"
+staticID: "TransparentBunkerDoor"

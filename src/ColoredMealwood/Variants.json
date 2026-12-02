@@ -1,0 +1,94 @@
+{
+  "variants": [
+    {
+      "id": "cyan",
+      "name": "青色",
+      "color": "#56EAFF",
+      "crop": "FishMeat",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "pink",
+      "name": "粉色",
+      "color": "#FF67B1",
+      "crop": "Meat",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "gold",
+      "name": "金色",
+      "color": "#FFDB66",
+      "crop": "PrickleFruit",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "mushroom",
+      "name": "蘑菇",
+      "color": "#A783D7",
+      "crop": "Mushroom",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "lettuce",
+      "name": "海生菜",
+      "color": "#75CF79",
+      "crop": "Lettuce",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "raw_egg",
+      "name": "生蛋",
+      "color": "#FFF1C2",
+      "crop": "RawEgg",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "shellfish",
+      "name": "生壳肉",
+      "color": "#EE8861",
+      "crop": "ShellfishMeat",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "sleet_wheat",
+      "name": "冰霜麦粒",
+      "color": "#9EBAFF",
+      "crop": "ColdWheatSeed",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "nosh_bean",
+      "name": "小吃豆",
+      "color": "#40A991",
+      "crop": "BeanPlantSeed",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    },
+    {
+      "id": "peppernut",
+      "name": "火椒粒",
+      "color": "#FF565C",
+      "crop": "SpiceNut",
+      "quantity": 1,
+      "growthMultiplier": 2,
+      "productionMultiplier": 2
+    }
+  ]
+}
