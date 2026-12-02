@@ -1,0 +1,39 @@
+name: Bug 报告
+description: 报告 Mod 在游戏中的问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量提供游戏版本、Mod 版本、复现步骤和日志。
+  - type: input
+    id: game-version
+    attributes:
+      label: 游戏版本
+      placeholder: "U60-764961"
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod 名称和版本
+      placeholder: "耐高温电线 1.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: |
+        Player.log 通常在：
+        %USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log

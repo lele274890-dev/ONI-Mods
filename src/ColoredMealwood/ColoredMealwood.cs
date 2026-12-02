@@ -35,16 +35,16 @@ namespace ColoredMealwood
         private static readonly Regex ValidId = new Regex(@"\A[a-z][a-z0-9_]{0,31}\z");
         private static readonly Regex ValidColor = new Regex(@"\A#[0-9a-fA-F]{6}\z");
         private static readonly Dictionary<Tag, Color32> Tints = new Dictionary<Tag, Color32>();
-        private static readonly Dictionary<Tag, (Variant Variety, string Food)> PlantVarieties =
-            new Dictionary<Tag, (Variant Variety, string Food)>();
+        private static readonly Dictionary<Tag, (Variant Variety, string Name)> PlantVarieties =
+            new Dictionary<Tag, (Variant Variety, string Name)>();
         private static string configPath;
 
-        internal static IEnumerable<(string Id, string Name, string Food, float DefaultMultiplier)> ProductionVarieties
+        internal static IEnumerable<(string Id, string Name, float DefaultMultiplier)> ProductionVarieties
         {
             get
             {
                 foreach (var entry in PlantVarieties.Values)
-                    yield return (entry.Variety.id, entry.Variety.name, entry.Food, entry.Variety.productionMultiplier);
+                    yield return (entry.Variety.id, entry.Name, entry.Variety.productionMultiplier);
             }
         }
 
@@ -76,13 +76,7 @@ namespace ColoredMealwood
                     if (!Validate(variant, registeredIds, out var tint))
                         continue;
 
-                    var food = ResolveFood(variant);
-                    var plantName = STRINGS.CREATURES.SPECIES.BASICSINGLEHARVESTPLANT.NAME
-                        + "（" + variant.name + "）";
-                    var seedName = STRINGS.CREATURES.SPECIES.SEEDS.BASICSINGLEHARVESTPLANT.NAME
-                        + "（" + variant.name + "）";
-                    var foodName = food.GetProperName();
-                    CreateVariant(variant, food.PrefabID().Name, tint, plantName, seedName, foodName);
+                    CreateVariant(variant, ResolveFood(variant), tint);
                     registered++;
                 }
 
@@ -179,9 +173,6 @@ namespace ColoredMealwood
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(variant.name))
-                variant.name = variant.id;
-
             if (variant.color == null || !ValidColor.IsMatch(variant.color))
             {
                 Debug.LogWarning("[ColoredMealwood] Invalid color for '" + variant.id + "'. Using white.");
@@ -210,16 +201,19 @@ namespace ColoredMealwood
             return Assets.GetPrefab(DefaultCrop);
         }
 
-        private static void CreateVariant(
-            Variant variant, string cropId, Color32 tint, string plantName, string seedName, string foodName)
+        private static void CreateVariant(Variant variant, GameObject food, Color32 tint)
         {
+            var cropId = food.PrefabID().Name;
+            var foodName = food.GetProperName();
+            var mealwoodName = Util.StripTextFormatting(STRINGS.CREATURES.SPECIES.BASICSINGLEHARVESTPLANT.NAME);
+            var displayName = mealwoodName + "（" + Util.StripTextFormatting(foodName) + "）";
             var plantId = "ColoredMealwood_Plant_" + variant.id;
             var description = "收获物：" + foodName;
             var anim = Assets.TryGetAnim(PlantAnimId, out var fruitAnim) && fruitAnim != null
                 ? fruitAnim
                 : Assets.GetAnim("meallice_kanim");
             var plant = EntityTemplates.CreatePlacedEntity(
-                plantId, plantName, description, 1f, anim, "idle_empty",
+                plantId, displayName, description, 1f, anim, "idle_empty",
                 Grid.SceneLayer.BuildingBack, 1, 2, DECOR.PENALTY.TIER1);
             plant.AddOrGet<InfoDescription>().subtitle =
                 STRINGS.CREATURES.SPECIES.BASICSINGLEHARVESTPLANT.SUBTITLE;
@@ -231,7 +225,7 @@ namespace ColoredMealwood
             EntityTemplates.ExtendEntityToBasicPlant(plant, harvest,
                 safe_elements: new[] { SimHashes.Oxygen, SimHashes.ContaminatedOxygen, SimHashes.CarbonDioxide },
                 can_tinker: false, max_radiation: 4600f,
-                baseTraitId: plantId + "_Original", baseTraitName: plantName);
+                baseTraitId: plantId + "_Original", baseTraitName: displayName);
             plant.AddOrGet<StandardCropPlant>();
             plant.AddOrGet<LoopingSounds>();
             plant.AddOrGet<DirectlyEdiblePlant_Growth>();
@@ -248,7 +242,7 @@ namespace ColoredMealwood
             var seedId = "ColoredMealwood_Seed_" + variant.id;
             var seed = EntityTemplates.CreateAndRegisterSeedForPlant(
                 plant, dlcRestrictions: null, SeedProducer.ProductionType.Harvest,
-                seedId, seedName, description, Assets.GetAnim("seed_meallice_kanim"),
+                seedId, displayName, description, Assets.GetAnim("seed_meallice_kanim"),
                 additionalTags: new List<Tag> { GameTags.CropSeed }, sortOrder: 1,
                 domesticatedDescription: STRINGS.CREATURES.SPECIES.BASICSINGLEHARVESTPLANT.DOMESTICATEDDESC,
                 width: 0.3f, height: 0.3f);
@@ -260,7 +254,7 @@ namespace ColoredMealwood
             RegisterIconTint(preview, tint);
             ApplyFruitAppearance(plant, anim, cropId);
             var identity = plant.GetComponent<KPrefabID>();
-            PlantVarieties.Add(identity.PrefabTag, (variant, Util.StripTextFormatting(foodName)));
+            PlantVarieties.Add(identity.PrefabTag, (variant, displayName));
             Assets.AddPrefab(identity);
             RegisterSeedRecipe(seedId, description);
         }
@@ -318,7 +312,6 @@ namespace ColoredMealwood
         private sealed class Variant
         {
             public string id = null;
-            public string name = null;
             public string color = null;
             public string crop = null;
             public float quantity = 1;

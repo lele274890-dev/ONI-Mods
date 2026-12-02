@@ -38,7 +38,7 @@ namespace ColoredMealwood
         public IEnumerable<IOptionsEntry> CreateOptions()
         {
             foreach (var seed in Mod.ProductionVarieties)
-                yield return new SeedMultiplierEntry(seed.Id, seed.Name + "（" + seed.Food + "）", seed.DefaultMultiplier);
+                yield return new SeedMultiplierEntry(seed.Id, seed.Name, seed.DefaultMultiplier);
         }
 
         public void OnOptionsChanged()
